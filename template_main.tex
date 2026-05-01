@@ -1,0 +1,389 @@
+\documentclass[aps,pra,twocolumn,nofootinbib,superscriptaddress,10pt,floatfix,longbibliography]{revtex4-2}
+
+% ============================================================
+%  Template — Qudit Shadow Estimation / Quantum Physics Paper
+%  Based on Mao, Yi, Zhu (2025)
+% ============================================================
+
+\usepackage{float}
+\usepackage{minitoc}
+\usepackage[toc,page,header]{appendix}
+\usepackage{physics}
+\usepackage{xfrac}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{mathdots}
+\usepackage{amsfonts,amssymb,amsmath}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage[]{graphics,graphicx,epsfig}
+\usepackage{amsthm}
+\usepackage{csquotes}
+\MakeOuterQuote{"}
+\usepackage{epstopdf}
+\usepackage{tikz}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage{paralist}
+\usepackage{diagbox}
+\usepackage[inline]{enumitem}
+\usepackage{qcircuit}
+\usepackage{dsfont}
+\usepackage{hyperref}
+
+% ---------- Page geometry ----------
+\addtolength{\textwidth}{-0.5in}
+\addtolength{\oddsidemargin}{0.25in}
+\addtolength{\evensidemargin}{0.25in}
+
+% ---------- Identity symbol ----------
+\def\identity{\leavevmode\hbox{\small1\kern-3.8pt\normalsize1}}
+
+% ---------- Theorem environments ----------
+\newtheorem{theorem}{Theorem}
+\newtheorem{problem}{Problem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+
+% ---------- Fractions ----------
+\newcommand{\half}{\mbox{$\textstyle \frac{1}{2}$}}
+\newcommand{\smallfrac}[2][1]{\mbox{$\textstyle \frac{#1}{#2}$}}
+
+% ---------- Operator names ----------
+\newcommand{\spa}{\operatorname{span}}
+\newcommand{\mmod}{\!\mod}
+\newcommand{\Sch}{\operatorname{Sch}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+
+% ---------- Named objects (mathrm) ----------
+\newcommand{\score}{\mathbf{score}}
+\newcommand{\NOT}{\mathrm{NOT}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\AKLT}{\mathrm{AKLT}}
+\newcommand{\Bell}{\mathrm{Bell}}
+\newcommand{\Pauli}{\mathrm{Pauli}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\pro}{\mathrm{pro}}
+\newcommand{\LD}{\mathrm{LD}}
+\newcommand{\RD}{\mathrm{RD}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\orb}{\mathrm{orb}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\even}{\mathrm{even}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\oCl}{\overline{\mathrm{Cl}}}
+\newcommand{\Ob}{\mathfrak{O}}
+\newcommand{\swap}{\mathbb{S}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\ns}{\mathrm{ns}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\len}{\mathrm{len}}
+
+% ---------- Algorithm terms (textit) ----------
+\newcommand{\Ech}{\textit{Echelon}}
+\newcommand{\Echz}{\textit{Echelon-z}}
+\newcommand{\Echx}{\textit{Echelon-x}}
+\newcommand{\REch}{\textit{R-Echelon}}
+\newcommand{\REchz}{\textit{R-Echelon-z}}
+\newcommand{\REchx}{\textit{R-Echelon-x}}
+\newcommand{\cut}{\textit{cut}}
+\newcommand{\cutz}{\textit{cut-z}}
+\newcommand{\cutx}{\textit{cut-x}}
+
+% ---------- Blackboard bold ----------
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbE}{\mathbb{E}}
+
+% ---------- Bold vectors (mathbf) ----------
+\newcommand{\bfa}{\mathbf{a}}
+\newcommand{\bfb}{\mathbf{b}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfg}{\mathbf{g}}
+\newcommand{\bfh}{\mathbf{h}}
+\newcommand{\bfi}{\mathbf{i}}
+\newcommand{\bfj}{\mathbf{j}}
+\newcommand{\bfm}{\mathbf{m}}
+\newcommand{\bfp}{\mathbf{p}}
+\newcommand{\bfq}{\mathbf{q}}
+\newcommand{\bfr}{\mathbf{r}}
+\newcommand{\bfu}{\mathbf{u}}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\bfw}{\mathbf{w}}
+\newcommand{\bfs}{\mathbf{s}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfy}{\mathbf{y}}
+\newcommand{\bfz}{\mathbf{z}}
+
+\newcommand{\bmS}{\bm{S}}
+
+% ---------- Calligraphic (mathcal) ----------
+\newcommand{\caB}{\mathcal{B}}
+\newcommand{\caC}{\mathcal{C}}
+\newcommand{\caD}{\mathcal{D}}
+\newcommand{\caE}{\mathcal{E}}
+\newcommand{\caG}{\mathcal{G}}
+\newcommand{\caH}{\mathcal{H}}
+\newcommand{\caJ}{\mathcal{J}}
+\newcommand{\caL}{\mathcal{L}}
+\newcommand{\caM}{\mathcal{M}}
+\newcommand{\caO}{\mathcal{O}}
+\newcommand{\caP}{\mathcal{P}}
+\newcommand{\caQ}{\mathcal{Q}}
+\newcommand{\caR}{\mathcal{R}}
+\newcommand{\caS}{\mathcal{S}}
+\newcommand{\caT}{\mathcal{T}}
+\newcommand{\caU}{\mathcal{U}}
+\newcommand{\caV}{\mathcal{V}}
+\newcommand{\caW}{\mathcal{W}}
+
+% ---------- Fraktur ----------
+\newcommand{\fkA}{\mathfrak{A}}
+\newcommand{\fkM}{\mathfrak{M}}
+
+% ---------- Roman (mathrm) single-letter ----------
+\newcommand{\rmd}{\mathrm{d}}
+\newcommand{\rmi}{\mathrm{i}}
+\newcommand{\rms}{\mathrm{s}}
+\newcommand{\rmA}{\mathrm{A}}
+\newcommand{\rmB}{\mathrm{B}}
+\newcommand{\rme}{\operatorname{e}}
+\newcommand{\rmG}{\mathrm{G}}
+\newcommand{\rmU}{\mathrm{U}}
+\newcommand{\rmW}{\mathrm{W}}
+
+% ---------- Script (mathscr) ----------
+\newcommand{\scrA}{\mathscr{A}}
+\newcommand{\scrS}{\mathscr{S}}
+\newcommand{\scrT}{\mathscr{T}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrX}{\mathscr{X}}
+\newcommand{\scrY}{\mathscr{Y}}
+\newcommand{\scrZ}{\mathscr{Z}}
+
+% ---------- Accented symbols ----------
+\newcommand{\bQ}{\bar{Q}}
+\newcommand{\bcaQ}{\bar{\mathcal{Q}}}
+\newcommand{\ho}{\hat{o}}
+\newcommand{\hrho}{\hat{\rho}}
+\newcommand{\tW}{\tilde{W}}
+\newcommand{\tcaW}{\tilde{\mathcal{W}}}
+\newcommand{\ocaW}{\overline{\mathcal{W}}}
+\newcommand{\tbfx}{\tilde{\mathbf{x}}}
+\newcommand{\tcaG}{\tilde{\mathcal{G}}}
+\newcommand{\tcaJ}{\tilde{\mathcal{J}}}
+\newcommand{\tOb}{\tilde{\Ob}}
+\newcommand{\tomega}{\tilde{\omega}}
+
+% ---------- Projector ----------
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\renewcommand{\epsilon}{\varepsilon}
+
+% ---------- Equation references ----------
+\def\eqref#1{\textup{(\ref{#1})}}
+\newcommand{\eref}[1]{Eq.~\textup{(\ref{#1})}}
+\newcommand{\Eref}[1]{Equation~\textup{(\ref{#1})}}
+
+% ---------- Lemma references ----------
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\lsref}[1]{Lemmas~\ref{#1}}
+\newcommand{\Lref}[1]{Lemma~\ref{#1}}
+\newcommand{\Lsref}[1]{Lemmas~\ref{#1}}
+
+% ---------- Theorem references ----------
+\newcommand{\thref}[1]{Theorem~\ref{#1}}
+\newcommand{\thsref}[1]{Theorems~\ref{#1}}
+\newcommand{\Thref}[1]{Theorem~\ref{#1}}
+\newcommand{\Thsref}[1]{Theorems~\ref{#1}}
+
+% ---------- Other references ----------
+\newcommand{\coref}[1]{Corollary~\ref{#1}}
+\newcommand{\eqsref}[2]{Eqs.~(\ref{#1}) and (\ref{#2})}
+\newcommand{\tref}[1]{Table~\ref{#1}}
+\newcommand{\sref}[1]{Sec.~\ref{#1}}
+\newcommand{\Tref}[1]{Table~\ref{#1}}
+
+\newcommand{\pref}[1]{Proposition~\ref{#1}}
+\newcommand{\psref}[1]{Propositions~\ref{#1}}
+\newcommand{\Pref}[1]{Proposition~\ref{#1}}
+\newcommand{\Psref}[1]{Propositions~\ref{#1}}
+
+\newcommand{\fref}[1]{Fig.~\ref{#1}}
+\newcommand{\Fref}[1]{Figure~\ref{#1}}
+\newcommand{\fsref}[2]{Figs.~\ref{#1} and \ref{#2}}
+\newcommand{\Fsref}[1]{Figures~\ref{#1}}
+\newcommand{\aref}[1]{Appendix~\ref{#1}}
+\newcommand{\asref}[1]{Appendices~\ref{#1}}
+
+% ---------- Bra-ket angle brackets (overriding originals) ----------
+\def\<{\langle}
+\def\>{\rangle}
+
+% ---------- Citation shortcuts ----------
+\newcommand{\rcite}[1]{Ref.~\cite{#1}}
+\newcommand{\rscite}[1]{Refs.~\cite{#1}}
+
+% ============================================================
+\begin{document}
+
+\title{<Your Title Here>}
+
+\author{<Author 1>}
+\affiliation{<Affiliation 1>}
+\affiliation{<Affiliation 2>}
+
+\author{<Author 2>}
+\affiliation{<Affiliation 1>}
+\affiliation{<Affiliation 2>}
+
+\author{<Corresponding Author>}
+\email{<email@example.edu>}
+\affiliation{<Affiliation 1>}
+\affiliation{<Affiliation 2>}
+
+\begin{abstract}
+<Abstract text summarizing the key results.>
+\end{abstract}
+
+\date{\today}
+\maketitle
+
+% ============================================================
+%  Main text body
+% ============================================================
+
+\emph{Introduction}---<Context and motivation.>
+
+% --- Example of equation with label ---
+\begin{equation}\label{eq:example}
+        <equation>
+\end{equation}
+
+% --- Example of citation ---
+% \cite{Key}, \rcite{Key} (produces "Ref.~\cite{Key}"), \rscite{Key1,Key2}
+
+% --- Example of cross-reference ---
+% \eref{eq:example}      -> Eq.~(\ref{eq:example})
+% \thref{thm:example}    -> Theorem~\ref{thm:example}
+% \pref{pro:example}     -> Proposition~\ref{pro:example}
+% \lref{lem:example}     -> Lemma~\ref{lem:example}
+% \coref{cor:example}    -> Corollary~\ref{cor:example}
+% \fref{fig:example}     -> Fig.~\ref{fig:example}
+% \sref{sec:example}     -> Sec.~\ref{sec:example}
+% \tref{tab:example}     -> Table~\ref{tab:example}
+% \aref{app:example}     -> Appendix~\ref{app:example}
+
+% --- Example: theorem/proposition/lemma environment ---
+% \begin{theorem}\label{thm:example}
+%         <Theorem content>
+% \end{theorem}
+
+% --- Example: figure with subfigure ---
+% \begin{figure}[tb]
+%         \centering
+%         \includegraphics[width=0.48\textwidth]{fig_example.png}
+%         \caption{<Caption.>}
+%         \label{fig:example}
+% \end{figure}
+
+% --- Example: wide figure spanning both columns ---
+% \begin{figure*}[tbp]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{fig_wide.png}
+%         \caption{<Wide caption.>}
+%         \label{fig:wide_example}
+% \end{figure*}
+
+% --- Example: algorithm ---
+% \begin{algorithm}[tb]
+%         \SetAlgoLined
+%         \SetKwInOut{Input}{Input}
+%         \SetKwInOut{Output}{Output}
+%         \Input{<input>}
+%         \Output{<output>}
+%         <algorithm body>\;
+%         \caption{<Algorithm description>}
+%         \label{alg:example}
+% \end{algorithm}
+
+\emph{Summary}---<Summary of contributions and outlook.>
+
+\emph{Acknowledgments}---<Acknowledgments text.>
+
+% ============================================================
+%  Bibliography
+% ============================================================
+\let\oldaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{}
+
+\bibliography{ref}
+
+\let\addcontentsline\oldaddcontentsline
+
+% ============================================================
+%  End Matter (Appendices)
+% ============================================================
+\onecolumngrid
+\vspace{1cm}
+\begin{center}
+\textbf{\large End Matter}
+\end{center}
+\twocolumngrid
+
+% --- Appendix A ---
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A\arabic{equation}}
+\emph{Appendix A: <Title>}---<Content.>
+
+% --- Appendix B ---
+\setcounter{equation}{0}
+\renewcommand{\theequation}{B\arabic{equation}}
+\emph{Appendix B: <Title>}---<Content.>
+
+% --- Appendix C and beyond as needed ---
+
+% ============================================================
+%  Supplemental Material (embedded at end of main .tex)
+% ============================================================
+\clearpage
+\newpage
+
+% Reset all counters for supplement
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{0}
+\setcounter{lemma}{0}
+\setcounter{section}{0}
+\setcounter{page}{1}
+
+% Prefix with "S" for supplement
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\onecolumngrid
+\begin{center}
+        \textbf{\large <Title>: Supplemental Material}
+\end{center}
+
+\tableofcontents
+
+\bigskip
+
+<Supplemental Material content.>
+
+\end{document}
