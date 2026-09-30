@@ -1,0 +1,38 @@
+{
+  "id": "2606.20003",
+  "title": "Optimal Shadow Estimation with Minimal Measurement Settings",
+  "authors": [
+    "Zhiyao Yang",
+    "Datong Chen",
+    "Huangjun Zhu"
+  ],
+  "version": "v1",
+  "submitted": "2026-06-18",
+  "retrieved": "2026-09-30",
+  "abstract_url": "https://arxiv.org/abs/2606.20003v1",
+  "source_url": "https://arxiv.org/src/2606.20003v1",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "archive_sha256": "40665adf40baa963d1edf6ab446703543f55c5ab13f062389392a5c2fbe7c3db",
+  "provenance": "Official version-pinned arXiv TeX Source archive, extracted without modifying payload files.",
+  "main": "OSEMMS.tex",
+  "supplement": "Embedded in OSEMMS.tex",
+  "bibliography": "OSEMMS.bbl",
+  "limitations": [
+    "The archive has a generated OSEMMS.bbl, not ref.bib; do not fabricate an original BibTeX database.",
+    "Original-source compilation is not part of template validation."
+  ],
+  "files": {
+    "00README.json": "6f3da404e7ee20a561965fda53122dd3c5dbf71c7cc87bfcc7b18a3e0b45d05f",
+    "fig1.pdf": "10e4c13da4c30df1a7f9fa7aeec875bc24ed2a4daf897a7840f360be387bc9ec",
+    "fig2.png": "db400d509487ef8e77f4aa9f685fbae16606b6530d9a7d1196e2046fdc99aa56",
+    "fig3.png": "7fcd464bbb73425648d0d2eb96ec266f882bd36133581476f1857390d9e20aee",
+    "figS1.png": "1cbd12f4e35d1a4d227dd51703047e082510bcc4cc5ec7f13b4a174fc7c31c8a",
+    "figS2.png": "96a0e2f6bf333d81d97d11744f71dced80c06138e1ad5ac7cc6535865d5a6f6f",
+    "figS3.png": "d259a17bcc9a86a11927bc6ab4fc91aaed43e262bb6c0791f588c2bbb5953b2d",
+    "figS4.png": "91cc889f56b55a28a3ddfb5ff2862e3475c68a36870a317349ef42bf1b57b51b",
+    "figS5.png": "f476832c215f1eabd527a6f07ee370babb737e11afed6d996dce7a5a4080b60c",
+    "OSEMMS.bbl": "330e7326c83a2076a45a0e08719f02b4aaf3d8964705222b775c0d0179307b57",
+    "OSEMMS.tex": "56a04060336c6ef9f0d6bd9b1730b93ee6a03b208e5c2ce26f2383ad08f9bd93"
+  }
+}

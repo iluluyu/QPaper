@@ -1,0 +1,25 @@
+{
+  "id": "mqsecg",
+  "title": "Qudit Shadow Estimation Based on the Clifford Group and the Power of a Single Magic Gate",
+  "authors": [
+    "Chengsi Mao",
+    "Changhao Yi",
+    "Huangjun Zhu"
+  ],
+  "version": null,
+  "provenance": "Existing repository snapshot, relocated byte-for-byte; upstream source version not established.",
+  "publication_url": "https://doi.org/10.1103/PhysRevLett.134.160801",
+  "license": null,
+  "main": "MQSECG.tex",
+  "supplement": "supplement.tex",
+  "bibliography": "ref.bib",
+  "limitations": [
+    "Original figure assets are not present in the inherited repository.",
+    "Do not equate the local aps,pra class option with the published journal or claim a verified arXiv version."
+  ],
+  "files": {
+    "MQSECG.tex": "fcc414dd4f6e52027d98f781925e230ff566ae689cf7aaed135f5f7b77878e74",
+    "supplement.tex": "0003436550a0e42a49e2c26ec7e36ec9fcaf4800c2c5f6d583b2b673b48ce088",
+    "ref.bib": "d4bb4034d1ec37053124e92def7f5e815deaa97329eafc97cc67e8df0a4bdf6e"
+  }
+}

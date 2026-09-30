@@ -12,6 +12,14 @@
 *.synctex.gz
 *.toc
 
+# Source-archive assets are evidence, not build outputs
+!src/**/*.pdf
+!src/**/*.bbl
+
+# Agent runtime state
+.pi/tasks/
+.pi/agent-browser/
+
 # Python
 __pycache__/
 *.py[cod]
