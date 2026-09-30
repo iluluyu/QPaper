@@ -96,6 +96,17 @@ P1：`ref.bib:2–27` 展示 `supp`、`Zhu17` 等 entries；`236,486,552` 分别
 
 P2：`OSEMMS.bbl:1–8` 指明 apsrev4-2 style 的输出配置；`54` 是 HuangKP20，`390–397` 展示 Zhu17、Phys. Rev. A、卷与文章号，`678–681` 是 SM note。可支持紧凑 keys 和渲染格式的比较，不能支持“原始 bib 字段/条目排序相同”的主张。
 
+## B2：Key、人名和年份的书写模式
+
+- P1 `ref.bib:7–16`：`HuangKP20` 对应 Huang / Kueng / Preskill，`author` 写完整 given names，`year={2020}`。K/P 是合作者姓氏首字母，不是 Richard/John 的名字首字母。
+- P1 `ref.bib:18–49,134–155`：`Zhu17`、`Gros06`、`GrosNW21`、`NielC10`、`KuenG15` 展示“姓氏全写/截短 + 可选合作者姓氏首字母 + YY”。姓氏并非统一取前四个字符。
+- P2 `OSEMMS.bbl:65–84,98–128`：`Elben20`、`Eisert20`、`Kliesch21`，即使多作者也只写第一作者完整姓氏 + YY；与 P1 的 `KlieR21` 不同。
+- P2 `OSEMMS.bbl:210–221,520–529`：`YiLZ26`（Yi / Li / Zhu）、`WangC24`（Wang / Cui）保留合作者字母模式。P2 `85–97` 的 `YangCZ25` 实际作者包括 Yang / Chen / Li / Zhu，说明作者字母不必列全。
+- P2 `OSEMMS.bbl:53–64,390–397`：排版作者为 `H.-Y. Huang, R. Kueng, and J. Preskill` / `H. Zhu`，given names 缩写、surname 保留完整；卷号加粗，页/文章号后为四位年份。这不同于源码 key 的合作者姓氏字母。
+- 历史例外不照抄成生成规则：P1 `ref.bib:156–165,356–365` 的 `HuCY21`/`BertHHI22` 分别有 2023/2024 出版年份；P2 `OSEMMS.bbl:406–420,714–723` 有 `DURT10`/`chenZ24` 大小写例外。不能拿 key 当最终作者/年份元数据。
+
+两篇的共同层是“紧凑的人名—年份线索”，不是唯一精确算法。详细命名、author 输入格式、given-name initials、页码与文章号的区别见本 skill 的 [citation-bib.md](citation-bib.md)。同名同年的 `a/b` 后缀、为新项目选择一致的大小写和截短方式均是 P，不能冒称所有原条目遵循。
+
 ## F1：图表与单篇算法
 
 P1 `MQSECG.tex:358–417` 与 P2 `OSEMMS.tex:575–578,690–692,1670–1674` 都在 caption 交代量、协议和参数，图均按对象标签引用。图宽不同（P1 常见 0.48/0.44/0.8；P2 0.45/0.55），不存在固定共同尺寸。

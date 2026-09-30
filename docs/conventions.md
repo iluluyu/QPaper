@@ -7,7 +7,7 @@
 | 问题 | 汇总 | 详细说明 |
 | --- | --- | --- |
 | 符号怎么写？ | 按对象含义保持字体一致；用 bb/bf/ca/rm/scr 等族名封装重复记号。不能由宏名猜科学含义 | [符号与宏](../skills/qpaper/references/preamble-macros.md) |
-| 引用怎么写？ | 普通引用 `\cite`；把文献作为 Ref./Refs. 时才用 `\rcite` / `\rscite`，不要重复词头 | [引用与 BibTeX](../skills/qpaper/references/citation-bib.md) |
+| 引用怎么写？ | 普通引用 `\cite`；Ref./Refs. 按句法选择。Key 偏“姓氏线索 + 可选作者字母 + 两位年份”，区别于排版人名的“名字首字母 + 完整姓氏” | [引用与 BibTeX](../skills/qpaper/references/citation-bib.md) |
 | label 怎么写？ | eq/thm/lem/pro/fig/tab/sup 等类型区分对象，描述性名称；用已有引用宏匹配对象与句法 | [标签与引用](../skills/qpaper/references/labels-refs.md) |
 | 主文与证明怎么安排？ | 两篇主文用 em-dash 段落标题，长技术内容在 End Matter / SM，SM 有正式 sectioning 与 S 编号 | [结构](../skills/qpaper/references/style-guide.md)、[附录/SM](../skills/qpaper/references/appendix-supplement.md) |
 | 图表怎么写？ | caption 解释对象、协议、参数和统计量，正确放 label；不限定原文图片名/宽度 | [图表与可选算法](../skills/qpaper/references/figures-tables-algorithms.md) |
