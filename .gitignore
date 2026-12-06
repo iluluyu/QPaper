@@ -16,6 +16,10 @@
 !src/**/*.pdf
 !src/**/*.bbl
 
+# Local REVTeX outputs, not part of the arXiv source archive
+/src/2606.20003/OSEMMS.pdf
+/src/2606.20003/OSEMMSNotes.bib
+
 # Agent runtime state
 .pi/tasks/
 .pi/agent-browser/
